@@ -1,0 +1,42 @@
+---
+description: Git commit 和 PR 标题必须包含 JIRA 单号，防止公司 CI 拦截非法提交
+alwaysApply: true
+---
+
+# JIRA 单号提交规范
+
+当需要创建 git commit 或 Pull Request 时，消息/标题**必须**包含合法的 JIRA 单号。
+
+## 项目与 JIRA 前缀映射
+
+| 项目仓库 | 允许的 JIRA 前缀 |
+|---|---|
+| commerce | PAC |
+| commerce-walmart | WCP 或 PPT |
+| commerce-target | PCV 或 PPT |
+
+根据当前工作目录所在的仓库名称选择正确的前缀。
+
+## 格式要求
+
+JIRA 单号必须匹配正则: `[A-Z][A-Z0-9]+-[0-9]+`
+
+### Commit 消息
+
+```
+<type>(<scope>): <JIRA-ID> <描述>
+```
+
+示例: `feat(common): PAC-59320 授权优化UI修改`
+
+### PR 标题
+
+与 commit 格式一致，`gh pr create --title` 的标题必须包含 JIRA 单号。
+
+示例: `feat(common): PAC-59320 授权优化UI修改`
+
+## 单号获取策略
+
+1. 如果用户已提供单号，直接使用
+2. **Agent 模式**: 运行 `git log -5 --oneline` 从最近提交中提取单号复用；提取不到则向用户提问
+3. **Plan 模式**: 直接向用户提问确认单号

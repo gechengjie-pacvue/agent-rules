@@ -1,0 +1,37 @@
+---
+description: 查阅 @pacvue/element-plus 组件和指令的源码实现
+alwaysApply: true
+---
+
+# Pacvue Element Plus 组件源码查阅
+
+当需要查看来自 `@pacvue/element-plus` 的组件（如 `PacvueTable`、`PacvueRadio`、`PacvueButton` 等）或指令（如 `v-pacvueTooltip`、`v-pacvueLoading` 等）的实现逻辑时，按以下步骤操作：
+
+## 步骤
+
+1. **拉取最新代码**：在 `<YOUR_ELEMENT_PLUS_REPO>` 执行 `git checkout master && git pull origin master`
+2. **定位组件路径**：读取 `<YOUR_ELEMENT_PLUS_REPO>\src\lib\index.js`，通过 import 语句找到目标组件对应的文件夹路径（组件名与文件夹名不一定一致）
+3. **查看实现**：进入 `<YOUR_ELEMENT_PLUS_REPO>\src\components/<对应文件夹>` 阅读源码
+
+## 常见组件名到文件夹的映射
+
+| 组件/指令 | 文件夹 |
+|---|---|
+| PacvueTable | PacvueTable/ |
+| PacvueRadio | Radio/ |
+| PacvueRadioButton | RadioButton/ |
+| PacvueRadioGroup | RadioGroup/ |
+| PacvueButton | Button/ |
+| PacvueInput | Input/ |
+| PacvueSwitch | Switch/ |
+| PacvueStep / PacvueSteps | Step/ / Steps/ |
+| PacvueBreadcrumb | BreadCrumb/ |
+| PacvueMenu / PacvueSubMenu | Menu/ / SubMenu/ |
+| PacvueTooltip / v-pacvueTooltip (PacvueTooltipDir) | pacvue-tooltip/ |
+| PacvueLoading / v-pacvueLoading | pacvue-loading/ |
+| PacvueSelect | pacvue-select/ |
+| PacvueDialog | pacvue-dialog/ |
+| PacvueDrawer | pacvue-drawer/ |
+| PacvueDropdown | pacvue-dropdown/ |
+
+对于上表未列出的组件，务必先查看 `lib/index.js` 的 import 路径确认实际文件夹名。

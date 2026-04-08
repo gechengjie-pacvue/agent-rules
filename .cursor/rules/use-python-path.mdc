@@ -1,0 +1,20 @@
+---
+description: 全局指定 Python 路径，所有需要 Python 的场景优先使用指定目录
+alwaysApply: true
+---
+
+# Python 路径
+
+当任何 agent、session 或 skill 需要调用 Python 时，**必须**优先使用以下路径：
+
+- Python: `<YOUR_PYTHON_HOME>\python.exe`
+- pip: `<YOUR_PYTHON_HOME>\Scripts\pip.exe`
+
+## 适用场景
+
+- 执行 Python 脚本时使用 `<YOUR_PYTHON_HOME>\python.exe script.py` 而非 `python script.py`
+- 安装依赖时使用 `<YOUR_PYTHON_HOME>\Scripts\pip.exe install ...` 而非 `pip install ...`
+- 创建虚拟环境时使用 `<YOUR_PYTHON_HOME>\python.exe -m venv .venv`
+- 运行模块时使用 `<YOUR_PYTHON_HOME>\python.exe -m <module>`
+
+除非用户明确指定了其他 Python 解释器，否则一律使用上述路径。
